@@ -186,6 +186,9 @@
   }
   footer{padding:34px 20px 20px; text-align:center; color:var(--ink-soft); font-weight:700; font-size:15px}
   footer .fname{font-family:"Fredoka",sans-serif; color:var(--ink); font-size:18px}
+  /* Back to top button */
+  #backToTop{position:fixed; right:20px; bottom:20px; width:64px; height:64px; border-radius:50%; border:none; background:#1B2D4B; color:#fff; font-size:32px; line-height:1; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,0.3); opacity:0; visibility:hidden; transition:opacity 0.3s ease, visibility 0.3s ease; z-index:1000;}
+  #backToTop.show{opacity:1; visibility:visible;}
 </style>
 </head>
 <body>
@@ -207,7 +210,7 @@
   </div>
   <div class="cta-row">
     <a class="btn btn-watch" href="https://www.youtube.com/@MeetBumbleBopKids" target="_blank" rel="noopener noreferrer">▶&nbsp; Watch the Show</a>
-    <a class="btn btn-play" href="#play">★&nbsp; Play the Shapes Game</a>
+    <a class="btn btn-play" href="#play">★&nbsp; The Bop Arcade</a>
     <a class="btn btn-soft" href="#friends">Meet the Friends</a>
   </div>
   <div class="shapes-strip" aria-hidden="true">
@@ -508,6 +511,16 @@
   document.getElementById('demoReset').addEventListener('click', build);
   build();
 })();
+</script>
+<button id="backToTop" aria-label="Back to top">↑</button>
+<script>
+  const backToTopBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 400) { backToTopBtn.classList.add('show'); } else { backToTopBtn.classList.remove('show'); }
+  });
+  backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 </script>
 </body>
 </html>
