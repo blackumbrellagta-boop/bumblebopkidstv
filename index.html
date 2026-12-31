@@ -190,8 +190,8 @@
   #backToTop{position:fixed; right:20px; bottom:20px; width:72px; height:72px; border-radius:26px; border:4px solid #fff; background:#ff5fa2; color:#fff; font-size:44px; font-weight:900; line-height:1; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,0.3); opacity:0; visibility:hidden; transition:opacity 0.3s ease, visibility 0.3s ease; z-index:1000; display:flex; align-items:center; justify-content:center;}
   #backToTop.show{opacity:1; visibility:visible;}
 /* $4.99 bubble + friends pop-up */
-.price-bubble{position:fixed;top:12px;right:12px;z-index:1500;background:#ff5fa2;color:#fff;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:700;border:4px solid #fff;border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:18px}
-.price-bubble .price-short{display:none}
+.price-bubble{position:fixed;top:60%;animation:price-bubble-pulse 2s ease-in-out infinite;clip-path:polygon(50% 15%,61% 5%,75% 0,88% 5%,97% 15%,100% 30%,95% 45%,85% 60%,70% 75%,50% 100%,30% 75%,15% 60%,5% 45%,0 30%,3% 15%,12% 5%,25% 0,39% 5%);right:12px;z-index:1500;background:#ff5fa2;color:#fff;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:700;border:4px solid #fff;border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:18px}
+@keyframes price-bubble-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}.price-bubble .price-short{display:none}
 @media(max-width:640px){.price-bubble{width:64px;height:64px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-size:17px}.price-bubble .price-full{display:none}.price-bubble .price-short{display:inline}}
 .friends-bubble{display:block;margin:18px auto 0;padding:18px 34px;border-radius:999px;border:4px solid #fff;background:linear-gradient(135deg,#ff5fa2,#7a5fc0);color:#fff;font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(20px,4vw,28px);cursor:pointer;box-shadow:var(--shadow)}
 .friends-modal{position:fixed;inset:0;background:rgba(20,30,60,.55);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}
